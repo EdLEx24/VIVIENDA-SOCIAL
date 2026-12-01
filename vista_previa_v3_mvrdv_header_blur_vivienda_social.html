@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Presentación digital de un proyecto de vivienda social — Dirección editorial MVRDV.">
+  <title>Vivienda Social — Proyecto Arquitectónico (V3)</title>
+
+  <!-- Google Fonts: Barlow Condensed (titulares monumentales) + DM Sans (cuerpo y metadatos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       1. VARIABLES Y RESET BASE (style_3.css)
+       ===================================================================== */
+    :root {
+      --paper: #f5f5f2;
+      --white: #fff;
+      --ink: #171816;
+      --muted: #888980;
+      --sage: #a4b58e;
+      --line: rgba(23, 24, 22, .22);
+      --pad: clamp(22px, 5.2vw, 84px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* Flechas vectoriales inline (evitan que iOS/Android las conviertan en emojis) */
+    .ico-arrow {
+      display: inline-block;
+      width: 0.78em;
+      height: 0.78em;
+      vertical-align: -0.08em;
+      flex-shrink: 0;
+    }
+
+    .explore-card b .ico-arrow {
+      width: 0.68em;
+      height: 0.68em;
+      margin-left: 0.14em;
+      vertical-align: -0.04em;
+    }
+
+    .text-link .ico-arrow,
+    .wide-image span .ico-arrow,
+    .circle-link .ico-arrow,
+    .site-footer .ico-arrow {
+      width: 1.15em;
+      height: 1.15em;
+      vertical-align: -0.22em;
+      margin-left: 0.35em;
+    }
+
+    .text-link .ico-arrow {
+      margin-left: 18px;
+    }
+
+    .scroll-cue .ico-arrow {
+      width: 22px;
+      height: 22px;
+      vertical-align: middle;
+    }
+
+    /* =====================================================================
+       2. ENCABEZADO CON MIX-BLEND-MODE: DIFFERENCE
+       ===================================================================== */
+    .site-header {
+      height: 76px;
+      padding: 0 var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: fixed;
+      z-index: 25;
+      top: 0;
+      left: 0;
+      width: 100%;
+      color: #fff;
+      mix-blend-mode: difference;
+    }
+
+    .wordmark {
+      font: 700 15px "Barlow Condensed", sans-serif;
+      letter-spacing: .12em;
+      cursor: pointer;
+    }
+
+    .wordmark span {
+      font-weight: 400;
+      opacity: .75;
+    }
+
+    .menu-toggle {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: none;
+      border: 0;
+      color: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      cursor: pointer;
+      padding: 10px 0;
+    }
+
+    .menu-toggle i {
+      display: block;
+      width: 17px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .menu-toggle i:last-child {
+      margin-left: -26px;
+      transform: translateY(4px);
+    }
+
+    /* Difuminado del header al hacer scroll (capa propia bajo el header) */
+    .header-blur {
+      position: fixed;
+      z-index: 24;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 124px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .4s ease;
+      background: linear-gradient(to bottom, rgba(245, 245, 242, .82), rgba(245, 245, 242, .45) 60%, rgba(245, 245, 242, 0));
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+      mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    }
+
+    body.is-scrolled .header-blur {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       3. MENÚ A PANTALLA COMPLETA
+       ===================================================================== */
+    .fullscreen-menu {
+      position: fixed;
+      z-index: 40;
+      inset: 0;
+      background: #222321;
+      color: #f4f2ed;
+      padding: 35px var(--pad);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform: translateY(-102%);
+      transition: transform .65s cubic-bezier(.76, 0, .24, 1), visibility .65s;
+      visibility: hidden;
+    }
+
+    .fullscreen-menu.is-open {
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .13em;
+    }
+
+    .menu-close {
+      background: none;
+      border: 0;
+      color: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .menu-close b {
+      font-size: 23px;
+      font-weight: 400;
+      margin-left: 12px;
+      line-height: 1;
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-links a {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 3px;
+      font: 600 clamp(54px, 8.5vw, 112px)/.88 "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -.035em;
+      transition: color .2s, transform .2s;
+      cursor: pointer;
+    }
+
+    .menu-links a:hover,
+    .menu-links a.is-active {
+      color: #a4b58e;
+      transform: translateX(12px);
+    }
+
+    .menu-links small {
+      font: 400 10px "DM Sans", sans-serif;
+      letter-spacing: .06em;
+      color: #9b9d94;
+      vertical-align: middle;
+      margin-right: 18px;
+    }
+
+    .menu-bottom {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      color: #a5a69e;
+    }
+
+    /* =====================================================================
+       4. CORTINA DE TRANSICIÓN ENTRE PÁGINAS
+       ===================================================================== */
+    .page-transition {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      background: #171816;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      pointer-events: none;
+    }
+
+    .page-transition.is-leaving {
+      transform: scaleY(1);
+      transform-origin: bottom;
+      transition: transform .52s cubic-bezier(.76, 0, .24, 1);
+    }
+
+    .page-transition.is-entering {
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform .65s cubic-bezier(.76, 0, .24, 1);
+    }
+
+    /* =====================================================================
+       5. HERO DE INICIO Y TIPOGRAFÍA MONUMENTAL
+       ===================================================================== */
+    .hero {
+      height: 100svh;
+      min-height: 620px;
+      position: relative;
+      background: #6f756d;
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      transform: scale(1.045);
+      animation: heroImageIn 1.5s cubic-bezier(.2, .7, .2, 1) forwards;
+    }
+
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0, 0, 0, .48), transparent 78%),
+                  linear-gradient(0deg, rgba(0, 0, 0, .48), transparent 58%);
+    }
+
+    .hero-meta {
+      position: absolute;
+      top: 105px;
+      left: var(--pad);
+      right: var(--pad);
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      animation: textBlurIn .85s .72s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .hero-title {
+      position: absolute;
+      left: var(--pad);
+      bottom: 14%;
+    }
+
+    .hero-title p,
+    .closing > p {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .2em;
+      margin: 0;
+    }
+
+    .hero-title p {
+      animation: textBlurIn .85s .45s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .hero-title h1 {
+      font: 600 clamp(78px, 13.5vw, 190px)/.76 "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -.045em;
+      margin: 20px 0 0;
+      animation: textBlurIn .85s .6s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .hero-title h1 span,
+    .closing h2 span {
+      color: #b5c1a5;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      right: var(--pad);
+      bottom: 8%;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      animation: textBlurIn .85s .85s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .scroll-cue b {
+      font-size: 24px;
+      font-weight: 400;
+    }
+
+    @keyframes textBlurIn {
+      from {
+        opacity: 0;
+        filter: blur(12px);
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroImageIn {
+      from {
+        opacity: 0;
+        transform: scale(1.06);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* =====================================================================
+       6. SECCIONES DE PORTADA (INICIO)
+       ===================================================================== */
+    .section-pad {
+      padding: 120px var(--pad);
+    }
+
+    .section-kicker {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 13px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      color: #696b64;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 7vw;
+      padding: 75px 0 65px;
+    }
+
+    .intro h2,
+    .preview-heading h2 {
+      font: 600 clamp(58px, 8vw, 116px)/.84 "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -.045em;
+      margin: 0;
+    }
+
+    .intro h2 em {
+      font-weight: 500;
+      color: var(--sage);
+      font-style: normal;
+    }
+
+    .intro-copy {
+      max-width: 390px;
+      align-self: end;
+    }
+
+    .intro-copy p,
+    .preview-heading p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #66685f;
+      margin: 0;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 25px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      cursor: pointer;
+    }
+
+    .text-link span {
+      margin-left: 22px;
+    }
+
+    .intro-image {
+      height: min(65vw, 650px);
+      margin-left: 12%;
+      width: 88%;
+      overflow: hidden;
+    }
+
+    .urban-preview {
+      padding-top: 35px;
+    }
+
+    .preview-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      padding: 65px 0 40px;
+    }
+
+    .preview-heading p {
+      width: 28%;
+      max-width: 330px;
+    }
+
+    .wide-image {
+      height: min(58vw, 650px);
+      position: relative;
+      display: block;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .wide-image img,
+    .explore-card img {
+      will-change: transform;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .wide-image:hover img,
+    .explore-card:hover img {
+      transform: scale(1.035);
+    }
+
+    .wide-image span {
+      position: absolute;
+      right: 25px;
+      bottom: 25px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 15px 18px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(22px);
+      transition: opacity .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  filter .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s;
+    }
+
+    .wide-image.is-visible span {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+      transition-delay: .42s;
+    }
+
+    .explore {
+      padding-top: 80px;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7vw 5vw;
+      padding-top: 65px;
+    }
+
+    .explore-card {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      min-height: 420px;
+      background: #ddd;
+      cursor: pointer;
+    }
+
+    .explore-card img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .explore-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 60%);
+      transition: opacity .5s ease;
+    }
+
+    .explore-card:hover::after {
+      opacity: .72;
+    }
+
+    .explore-card span,
+    .explore-card b {
+      position: absolute;
+      z-index: 1;
+      color: #fff;
+      left: 25px;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(22px);
+      transition: opacity .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  filter .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s;
+    }
+
+    .explore-card span {
+      top: 25px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .13em;
+    }
+
+    .explore-card b {
+      bottom: 25px;
+      font: 600 clamp(42px, 5.2vw, 76px)/.86 "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -.035em;
+    }
+
+    .explore-card.is-visible span {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+      transition-delay: .38s;
+    }
+
+    .explore-card.is-visible b {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+      transition-delay: .52s;
+    }
+
+    .card-tall {
+      height: 560px;
+    }
+
+    .card-offset {
+      height: 560px;
+      margin-top: 0;
+    }
+
+    .card-wide {
+      grid-column: 1 / -1;
+      height: 560px;
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .closing {
+      background: #252724;
+      color: white;
+      padding: 110px var(--pad);
+      min-height: 570px;
+      position: relative;
+    }
+
+    .closing h2 {
+      font: 600 clamp(90px, 15vw, 210px)/.76 "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -.045em;
+      margin: 20px 0 0;
+    }
+
+    .circle-link {
+      position: absolute;
+      right: 12%;
+      bottom: 18%;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 50%;
+      width: 130px;
+      height: 130px;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: .1em;
+      transition: background .3s, color .3s,
+                  opacity .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  filter .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s;
+      cursor: pointer;
+    }
+
+    .circle-link:hover {
+      background: white;
+      color: var(--ink);
+    }
+
+    /* Animación reveal al hacer scroll (imágenes/contenedores sin blur) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .8s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .8s cubic-bezier(.2, .7, .2, 1) 0s;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Textos explicativos con difuminación uniforme (blur-in) y escalonado */
+    .section-kicker.reveal,
+    .gallery-note.reveal,
+    .closing > p.reveal,
+    .closing h2.reveal,
+    .circle-link.reveal,
+    .intro-grid h2,
+    .intro-copy p,
+    .intro-copy .text-link,
+    .preview-heading h2,
+    .preview-heading p,
+    .tech-sheet .tech-item {
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(22px);
+      transition: opacity .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  filter .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s;
+    }
+
+    .section-kicker.reveal.is-visible,
+    .gallery-note.reveal.is-visible,
+    .closing > p.reveal.is-visible,
+    .closing h2.reveal.is-visible,
+    .circle-link.reveal.is-visible,
+    .intro-grid.is-visible h2,
+    .intro-grid.is-visible .intro-copy p,
+    .intro-grid.is-visible .intro-copy .text-link,
+    .preview-heading.is-visible h2,
+    .preview-heading.is-visible p,
+    .tech-sheet.is-visible .tech-item {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    /* Escalonado entre títulos, párrafos y enlaces */
+    .intro-grid.is-visible h2,
+    .preview-heading.is-visible h2 { transition-delay: .05s; }
+    .intro-grid.is-visible .intro-copy p,
+    .preview-heading.is-visible p { transition-delay: .2s; }
+    .intro-grid.is-visible .intro-copy .text-link { transition-delay: .34s; }
+    .closing h2.reveal.is-visible { transition-delay: .15s; }
+    .circle-link.reveal.is-visible { transition-delay: .28s; }
+    .tech-sheet.is-visible .tech-item:nth-child(2) { transition-delay: .08s; }
+    .tech-sheet.is-visible .tech-item:nth-child(3) { transition-delay: .16s; }
+    .tech-sheet.is-visible .tech-item:nth-child(4) { transition-delay: .24s; }
+    .tech-sheet.is-visible .tech-item:nth-child(5) { transition-delay: .32s; }
+    .tech-sheet.is-visible .tech-item:nth-child(6) { transition-delay: .4s; }
+
+    /* =====================================================================
+       7. SUBPÁGINAS Y GALERÍA ASIMÉTRICA (gallery_3.css)
+       ===================================================================== */
+    .page-hero {
+      padding: 150px var(--pad) 70px;
+      background: #e9e7e0;
+    }
+
+    .page-hero .eyebrow {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: #777;
+      text-transform: uppercase;
+      animation: textBlurIn .85s .1s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .page-hero h1 {
+      font: 600 clamp(78px, 14vw, 185px)/.78 "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -.045em;
+      max-width: 1100px;
+      margin: 35px 0 20px;
+      animation: textBlurIn .85s .25s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .page-hero p {
+      max-width: 510px;
+      line-height: 1.7;
+      color: #666;
+      font-size: 14px;
+      margin: 0;
+      animation: textBlurIn .85s .4s cubic-bezier(.2, .7, .2, 1) both;
+    }
+
+    .gallery {
+      padding: 70px var(--pad) 120px;
+    }
+
+    /* Ficha técnica minimalista con líneas divisorias */
+    .tech-sheet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 4vw;
+      padding: 36px 0 44px;
+      margin-bottom: 70px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tech-item {
+      border-left: 1px solid var(--line);
+      padding-left: 16px;
+    }
+
+    .tech-item dt {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .tech-item dd {
+      margin: 0;
+      font: 600 22px/1.1 "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .01em;
+      color: var(--ink);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 70px 5vw;
+      align-items: start;
+    }
+
+    .gallery-item {
+      margin: 0;
+    }
+
+    .gallery-item .img-wrap {
+      overflow: hidden;
+      background: #e5e3dc;
+      opacity: 0;
+      transform: translateY(45px);
+      transition: opacity .8s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s;
+    }
+
+    .gallery-item.is-visible .img-wrap {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gallery-item:nth-child(even) {
+      margin-top: 110px;
+    }
+
+    .gallery-item:nth-child(3n) {
+      grid-column: 1 / -1;
+      width: 82%;
+      margin-left: auto;
+    }
+
+    .gallery-item img {
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      cursor: zoom-in;
+      transition: transform .8s cubic-bezier(.2, .7, .2, 1), filter .5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.018);
+      filter: contrast(1.04);
+    }
+
+    .gallery-item:nth-child(3n) img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .gallery-item figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 12px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: #73756e;
+      text-transform: uppercase;
+      opacity: 0;
+      filter: blur(10px);
+      transform: translateY(20px);
+      transition: opacity .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  filter .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s;
+    }
+
+    .gallery-item.is-visible figcaption {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+      transition-delay: .38s;
+    }
+
+    .gallery-note {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #666;
+      max-width: 520px;
+      margin: 35px 0 60px;
+    }
+
+    /* =====================================================================
+       8. BLOQUES DE VIDEO (RECORRIDO 16:9)
+       ===================================================================== */
+    .video-block {
+      margin-bottom: 70px;
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #171816;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: white;
+      margin-top: 18px;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(23, 24, 22, .45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      cursor: pointer;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(18px);
+      transition: opacity .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  filter .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  background .3s ease;
+    }
+
+    .video-block.is-visible .video-overlay {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+      transition-delay: .4s;
+    }
+
+    .video-overlay:hover {
+      background: rgba(23, 24, 22, .28);
+    }
+
+    .video-overlay.is-hidden,
+    .video-block.is-visible .video-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transition-delay: 0s;
+    }
+
+    .play-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .75);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      padding-left: 4px;
+      background: rgba(23, 24, 22, .5);
+      backdrop-filter: blur(4px);
+      transition: transform .3s ease, background .3s ease, color .3s ease;
+    }
+
+    .video-overlay:hover .play-circle {
+      transform: scale(1.06);
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .video-overlay span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      color: #73756e;
+      text-transform: uppercase;
+      opacity: 0;
+      filter: blur(12px);
+      transform: translateY(22px);
+      transition: opacity .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  filter .85s cubic-bezier(.2, .7, .2, 1) 0s,
+                  transform .85s cubic-bezier(.2, .7, .2, 1) 0s;
+    }
+
+    .video-block.is-visible .video-meta {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+      transition-delay: .4s;
+    }
+
+    /* =====================================================================
+       9. LIGHTBOX CON DESENFOQUE
+       ===================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 16, 15, .96);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5vw;
+      gap: 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: #d6d6d0;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .lightbox button {
+      position: absolute;
+      right: 30px;
+      top: 20px;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 34px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 8px;
+    }
+
+    /* =====================================================================
+       10. PIE DE PÁGINA Y CONTROL DE VISTAS SPA
+       ===================================================================== */
+    .site-footer {
+      padding: 25px var(--pad);
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      color: #686a63;
+      border-top: 1px solid var(--line);
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.is-active {
+      display: block;
+    }
+
+    /* =====================================================================
+       11. RESPONSIVE (< 700px)
+       ===================================================================== */
+    @media (max-width: 700px) {
+      .site-header {
+        height: 65px;
+      }
+
+      .hero {
+        min-height: 650px;
+      }
+
+      .hero-meta {
+        top: 90px;
+        font-size: 8px;
+      }
+
+      .hero-title {
+        bottom: 19%;
+      }
+
+      .hero-title h1 {
+        font-size: clamp(72px, 18vw, 125px);
+      }
+
+      .scroll-cue {
+        left: var(--pad);
+        right: auto;
+        bottom: 8%;
+      }
+
+      .section-pad {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .section-kicker {
+        font-size: 8px;
+        gap: 20px;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 55px 0 40px;
+      }
+
+      .intro h2,
+      .preview-heading h2 {
+        font-size: clamp(54px, 13vw, 82px);
+      }
+
+      .intro-copy {
+        max-width: 100%;
+      }
+
+      .intro-image {
+        width: 100%;
+        margin: 0;
+        height: 90vw;
+      }
+
+      .preview-heading {
+        display: block;
+        padding: 50px 0 30px;
+      }
+
+      .preview-heading p {
+        width: 100%;
+        max-width: 420px;
+        margin-top: 25px;
+      }
+
+      .wide-image {
+        height: 75vw;
+      }
+
+      .explore-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-top: 45px;
+      }
+
+      .explore-card,
+      .card-tall,
+      .card-offset,
+      .card-wide {
+        height: 95vw;
+        min-height: 360px;
+        width: 100%;
+        margin: 0;
+        grid-column: auto;
+      }
+
+      .card-wide {
+        height: 75vw;
+        min-height: 300px;
+      }
+
+      .closing {
+        padding-top: 85px;
+        min-height: 570px;
+      }
+
+      .closing h2 {
+        font-size: clamp(82px, 20vw, 135px);
+      }
+
+      .circle-link {
+        width: 105px;
+        height: 105px;
+        right: var(--pad);
+        bottom: 55px;
+      }
+
+      .site-footer {
+        flex-wrap: wrap;
+        font-size: 8px;
+      }
+
+      .menu-links {
+        gap: 12px;
+      }
+
+      .menu-links a {
+        font-size: clamp(48px, 13vw, 72px);
+      }
+
+      .page-hero {
+        padding-top: 125px;
+      }
+
+      .page-hero h1 {
+        font-size: clamp(70px, 18vw, 115px);
+      }
+
+      .tech-sheet {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+        padding: 28px 0 36px;
+      }
+
+      .gallery {
+        padding-top: 45px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .gallery-item:nth-child(even),
+      .gallery-item:nth-child(3n) {
+        margin: 0;
+        width: 100%;
+        grid-column: auto;
+      }
+
+      .gallery-item img {
+        aspect-ratio: 4 / 3;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
+      }
+      .reveal,
+      .gallery-item,
+      .gallery-item .img-wrap,
+      .gallery-item figcaption,
+      .wide-image span,
+      .explore-card span,
+      .explore-card b,
+      .video-overlay,
+      .video-meta,
+      .intro-grid h2,
+      .intro-copy p,
+      .intro-copy .text-link,
+      .preview-heading h2,
+      .preview-heading p,
+      .tech-sheet .tech-item {
+        opacity: 1 !important;
+        filter: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Cortina de transición entre secciones -->
+  <div class="page-transition" id="page-transition" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       ENCABEZADO SUPERIOR (MIX-BLEND-MODE: DIFFERENCE)
+       ===================================================================== -->
+  <div class="header-blur" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="wordmark" data-nav="inicio">VIVIENDA <span>/ 2026</span></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+      <span>MENÚ</span><i></i><i></i>
+    </button>
+  </header>
+
+  <!-- =====================================================================
+       MENÚ A PANTALLA COMPLETA
+       ===================================================================== -->
+  <nav class="fullscreen-menu" id="fullscreen-menu" aria-hidden="true">
+    <div class="menu-top">
+      <span>VIVIENDA / 2026</span>
+      <button class="menu-close" id="menu-close" type="button" aria-label="Cerrar menú">CERRAR <b>×</b></button>
+    </div>
+    <div class="menu-links">
+      <a data-nav="inicio" class="is-active"><small>01</small> INICIO</a>
+      <a data-nav="proyecto"><small>02</small> EL PROYECTO</a>
+      <a data-nav="urbanismo"><small>03</small> URBANISMO</a>
+      <a data-nav="arquitectura"><small>04</small> ARQUITECTURA</a>
+      <a data-nav="renders"><small>05</small> RENDERS</a>
+      <a data-nav="videos"><small>06</small> RECORRIDO</a>
+    </div>
+    <div class="menu-bottom">PROYECTO DE VIVIENDA SOCIAL · LIMA, PERÚ</div>
+  </nav>
+
+  <main>
+
+    <!-- ===================================================================
+         VISTA 01: INICIO (id="view-inicio")
+         =================================================================== -->
+    <div id="view-inicio" class="view is-active">
+      <section class="hero">
+        <img class="hero-image"
+             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
+             onerror="this.src='https://placehold.co/2000x1200/6f756d/f5f5f2?text=Vivienda+Social'"
+             alt="Render panorámico del proyecto de vivienda social">
+        <div class="hero-shade"></div>
+        <div class="hero-meta">
+          <span>PROYECTO ARQUITECTÓNICO</span>
+          <span>LIMA — PERÚ / 2026</span>
+        </div>
+        <div class="hero-title">
+          <p>HABITAR EN COMUNIDAD</p>
+          <h1>VIVIENDA<br>SOCIAL<span>.</span></h1>
+        </div>
+        <a class="scroll-cue" href="#intro">
+          <span>DESCUBRIR EL PROYECTO</span>
+          <svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+        </a>
+      </section>
+
+      <section class="intro section-pad" id="intro">
+        <div class="section-kicker reveal">
+          <span>01 / INTRODUCCIÓN</span>
+          <span>UNA NUEVA FORMA DE HABITAR</span>
+        </div>
+        <div class="intro-grid reveal">
+          <h2>Arquitectura para<br><em>construir comunidad.</em></h2>
+          <div class="intro-copy">
+            <p>Una propuesta de vivienda colectiva que busca integrar espacios habitables, áreas verdes y lugares de encuentro. A través de una organización urbana articulada, el proyecto plantea una relación cercana entre la vivienda y la vida comunitaria.</p>
+            <a class="text-link" data-nav="proyecto">CONOCER EL PROYECTO<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+        <div class="intro-image reveal">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85"
+               onerror="this.src='https://placehold.co/1800x1000/e9e7e0/171816?text=Concepto+del+Conjunto'"
+               alt="Vista conceptual del conjunto residencial">
+        </div>
+      </section>
+
+      <section class="urban-preview section-pad">
+        <div class="section-kicker reveal">
+          <span>02 / ESTRUCTURA URBANA</span>
+          <span>ESPACIO · MOVIMIENTO · ENCUENTRO</span>
+        </div>
+        <div class="preview-heading reveal">
+          <h2>Una propuesta<br>que conecta.</h2>
+          <p>La organización de los bloques, los recorridos peatonales y el paisaje construyen una red de espacios compartidos.</p>
+        </div>
+        <a class="wide-image image-link reveal" data-nav="urbanismo">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85"
+               onerror="this.src='https://placehold.co/1800x1000/e9e7e0/171816?text=Masterplan+Urbano'"
+               alt="Masterplan del proyecto">
+          <span>EXPLORAR URBANISMO<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+      </section>
+
+      <section class="explore section-pad">
+        <div class="section-kicker reveal">
+          <span>03 / EXPLORAR</span>
+          <span>EL PROYECTO EN DETALLE</span>
+        </div>
+        <div class="explore-grid">
+          <a class="explore-card card-tall reveal" data-nav="arquitectura">
+            <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85"
+                 onerror="this.src='https://placehold.co/1000x1200/a4b58e/171816?text=Arquitectura'"
+                 alt="Fachada arquitectónica">
+            <span>01 / ARQUITECTURA</span>
+            <b>Volumen y<br>espacialidad<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></b>
+          </a>
+          <a class="explore-card card-offset reveal" data-nav="renders">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85"
+                 onerror="this.src='https://placehold.co/1000x900/a4b58e/171816?text=Renders'"
+                 alt="Render del espacio común">
+            <span>02 / GALERÍA VISUAL</span>
+            <b>Imágenes del<br>proyecto<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></b>
+          </a>
+          <a class="explore-card card-wide reveal" data-nav="videos">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85"
+                 onerror="this.src='https://placehold.co/1600x900/252724/ffffff?text=Recorrido+Audiovisual'"
+                 alt="Vista del recorrido arquitectónico">
+            <span>03 / AUDIOVISUAL</span>
+            <b>Recorrer el<br>proyecto<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></b>
+          </a>
+        </div>
+      </section>
+
+      <section class="closing">
+        <p class="reveal">UNA PROPUESTA PARA</p>
+        <h2 class="reveal">HABITAR<br>MEJOR<span>.</span></h2>
+        <a data-nav="proyecto" class="circle-link reveal">EXPLORAR<br><span>PROYECTO<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 02: EL PROYECTO (id="view-proyecto")
+         =================================================================== -->
+    <div id="view-proyecto" class="view">
+      <section class="page-hero">
+        <div class="eyebrow">02 / EL PROYECTO</div>
+        <h1>MEMORIA Y DATOS</h1>
+        <p>Estrategia de implantación, programa mixto y criterios bioclimáticos que vinculan las 96 viviendas colectivas con el tejido barrial y los patios interiores.</p>
+      </section>
+
+      <section class="gallery">
+        <!-- Ficha técnica minimalista -->
+        <dl class="tech-sheet reveal">
+          <div class="tech-item">
+            <dt>Ubicación</dt>
+            <dd>Lima, Perú</dd>
+          </div>
+          <div class="tech-item">
+            <dt>Tipología</dt>
+            <dd>Vivienda Colectiva / Social</dd>
+          </div>
+          <div class="tech-item">
+            <dt>Año</dt>
+            <dd>2026</dd>
+          </div>
+          <div class="tech-item">
+            <dt>Área del terreno</dt>
+            <dd>4,200 m²</dd>
+          </div>
+          <div class="tech-item">
+            <dt>Unidades</dt>
+            <dd>96 Viviendas</dd>
+          </div>
+          <div class="tech-item">
+            <dt>Enfoque</dt>
+            <dd>Bioclimático y comunitario</dd>
+          </div>
+        </dl>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85"
+                   onerror="this.src='https://placehold.co/1400x1050/e9e7e0/171816?text=Concepto+e+Implantacion'"
+                   alt="Concepto e implantación">
+            </div>
+            <figcaption><span>01 / CONCEPTO E IMPLANTACIÓN</span><span>ESCALA 1:250</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85"
+                   onerror="this.src='https://placehold.co/1200x900/e9e7e0/171816?text=Estrategia+Bioclimatica'"
+                   alt="Estrategia bioclimática">
+            </div>
+            <figcaption><span>02 / ESTRATEGIA BIOCLIMÁTICA</span><span>VENTILACIÓN CRUZADA</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1800&q=85"
+                   onerror="this.src='https://placehold.co/1800x1012/e9e7e0/171816?text=Patio+Central+Comunitario'"
+                   alt="Relación entre bloques y patio central">
+            </div>
+            <figcaption><span>03 / ARTICULACIÓN DE BLOQUES Y PATIO CENTRAL</span><span>CONJUNTO</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 03: URBANISMO (id="view-urbanismo")
+         =================================================================== -->
+    <div id="view-urbanismo" class="view">
+      <section class="page-hero">
+        <div class="eyebrow">03 / URBANISMO</div>
+        <h1>ESTRUCTURA URBANA</h1>
+        <p>Continuidad peatonal, zócalos comerciales permeables y una secuencia de plazas arboladas que integran el conjunto a la escala barrial.</p>
+      </section>
+
+      <section class="gallery">
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
+                   onerror="this.src='https://placehold.co/1400x1050/e9e7e0/171816?text=01+Masterplan+Urbano'"
+                   alt="Masterplan y perfil urbano">
+            </div>
+            <figcaption><span>01 / MASTERPLAN Y PERFIL DE MANZANA</span><span>TRAMA URBANA</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=85"
+                   onerror="this.src='https://placehold.co/1200x900/e9e7e0/171816?text=02+Eje+Peatonal'"
+                   alt="Eje peatonal y borde activo">
+            </div>
+            <figcaption><span>02 / EJE PEATONAL Y BORDE COMERCIAL</span><span>PRIMER NIVEL</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=1800&q=85"
+                   onerror="this.src='https://placehold.co/1800x1012/e9e7e0/171816?text=03+Sistema+Areas+Verdes'"
+                   alt="Sistema de áreas verdes y espacio público">
+            </div>
+            <figcaption><span>03 / SISTEMA DE ÁREAS VERDES Y PLAZAS ESCALONADAS</span><span>PAISAJE</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85"
+                   onerror="this.src='https://placehold.co/1400x1050/e9e7e0/171816?text=04+Movilidad+y+Accesos'"
+                   alt="Movilidad sostenible y accesos">
+            </div>
+            <figcaption><span>04 / MOVILIDAD SOSTENIBLE Y ACCESOS</span><span>CONECTIVIDAD</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 04: ARQUITECTURA (id="view-arquitectura")
+         =================================================================== -->
+    <div id="view-arquitectura" class="view">
+      <section class="page-hero">
+        <div class="eyebrow">04 / ARQUITECTURA</div>
+        <h1>VOLUMEN Y ESPACIO</h1>
+        <p>Modulación estructural en hormigón visto, celosías de control solar y tipologías evolutivas que favorecen la iluminación y ventilación natural.</p>
+      </section>
+
+      <section class="gallery">
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=85"
+                   onerror="this.src='https://placehold.co/1400x1050/e9e7e0/171816?text=01+Fachada+Principal'"
+                   alt="Fachada principal y modulación">
+            </div>
+            <figcaption><span>01 / FACHADA PRINCIPAL Y MODULACIÓN</span><span>HORMIGÓN VISTO</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=85"
+                   onerror="this.src='https://placehold.co/1200x900/e9e7e0/171816?text=02+Patios+y+Galerias'"
+                   alt="Patios y galerías de circulación">
+            </div>
+            <figcaption><span>02 / PATIOS Y GALERÍAS DE CIRCULACIÓN</span><span>ESPACIO INTERMEDIO</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=85"
+                   onerror="this.src='https://placehold.co/1800x1012/e9e7e0/171816?text=03+Detalle+Constructivo'"
+                   alt="Detalle constructivo y materialidad">
+            </div>
+            <figcaption><span>03 / DETALLE CONSTRUCTIVO Y CONTROL SOLAR</span><span>MATERIALIDAD</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
+                   onerror="this.src='https://placehold.co/1400x1050/e9e7e0/171816?text=04+Corte+Espacial'"
+                   alt="Corte espacial y terrazas colectivas">
+            </div>
+            <figcaption><span>04 / CORTE ESPACIAL Y TERRAZAS</span><span>SECCIÓN A-A</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 05: RENDERS (id="view-renders")
+         =================================================================== -->
+    <div id="view-renders" class="view">
+      <section class="page-hero">
+        <div class="eyebrow">05 / GALERÍA VISUAL</div>
+        <h1>RENDERS</h1>
+        <p>Vistas exteriores, atmósferas interiores y espacios de encuentro comunitario. Haz clic en cualquier imagen para abrir el visor a pantalla completa.</p>
+      </section>
+
+      <section class="gallery">
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"
+                   onerror="this.src='https://placehold.co/1400x1050/e9e7e0/171816?text=Render+01'"
+                   alt="Render 01 — Patio común y galerías">
+            </div>
+            <figcaption><span>01 / PATIO COMÚN Y GALERÍAS</span><span>EXTERIOR DIURNO</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+                   onerror="this.src='https://placehold.co/1200x900/e9e7e0/171816?text=Render+02'"
+                   alt="Render 02 — Interior de vivienda tipo">
+            </div>
+            <figcaption><span>02 / INTERIOR VIVIENDA TIPO</span><span>LUZ DE TARDE</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
+                   onerror="this.src='https://placehold.co/1800x1012/e9e7e0/171816?text=Render+03'"
+                   alt="Render 03 — Perspectiva exterior panorámica">
+            </div>
+            <figcaption><span>03 / PERSPECTIVA EXTERIOR DESDE LA PLAZA</span><span>CONJUNTO</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1400&q=85"
+                   onerror="this.src='https://placehold.co/1400x1050/e9e7e0/171816?text=Render+04'"
+                   alt="Render 04 — Terraza colectiva superior">
+            </div>
+            <figcaption><span>04 / TERRAZA COLECTIVA Y HUERTOS</span><span>AZOTEA</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=85"
+                   onerror="this.src='https://placehold.co/1200x900/e9e7e0/171816?text=Render+05'"
+                   alt="Render 05 — Umbrales y sombras">
+            </div>
+            <figcaption><span>05 / UMBRALES Y TAMIZ SOLAR</span><span>CIRCULACIÓN</span></figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <div class="img-wrap">
+              <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1800&q=85"
+                   onerror="this.src='https://placehold.co/1800x1012/e9e7e0/171816?text=Render+06'"
+                   alt="Render 06 — Atmósfera crepuscular">
+            </div>
+            <figcaption><span>06 / ATMÓSFERA CREPUSCULAR Y ZÓCALO ACTIVO</span><span>NOCTURNA</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================
+         VISTA 06: RECORRIDO (id="view-videos")
+         =================================================================== -->
+    <div id="view-videos" class="view">
+      <section class="page-hero">
+        <div class="eyebrow">06 / AUDIOVISUAL</div>
+        <h1>RECORRIDO</h1>
+        <p>Secuencias audiovisuales del proyecto: recorrido exterior desde la calle hacia los patios y experiencia espacial en el interior de las viviendas.</p>
+      </section>
+
+      <section class="gallery">
+        <!-- Video 01 -->
+        <div class="video-block reveal">
+          <div class="section-kicker">
+            <span>VIDEO 01 / RECORRIDO GENERAL</span>
+            <span>FORMATO 16:9 · YOUTUBE / MP4</span>
+          </div>
+          <div class="video-frame">
+            <video class="proj-video"
+                   playsinline
+                   controls
+                   preload="metadata"
+                   poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-apartment-living-room-with-large-windows-42921-large.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+            <div class="video-overlay" role="button" tabindex="0" aria-label="Reproducir video 01">
+              <div class="play-circle">▶</div>
+              <span>REPRODUCIR RECORRIDO INTERIOR</span>
+            </div>
+          </div>
+          <div class="video-meta">
+            <span>01 / SECUENCIA DE ACCESO Y ESPACIOS COMUNES</span>
+            <span>HD 1080P</span>
+          </div>
+        </div>
+
+        <p class="gallery-note reveal">
+          En la versión final publicada en GitHub Pages puedes reemplazar cualquiera de estos bloques <code>.video-frame</code> por un <code>&lt;iframe&gt;</code> de YouTube o Vimeo para garantizar carga instantánea tras escanear el código QR desde celulares.
+        </p>
+
+        <!-- Video 02 -->
+        <div class="video-block reveal">
+          <div class="section-kicker">
+            <span>VIDEO 02 / ATMÓSFERAS INTERIORES</span>
+            <span>FORMATO 16:9 · LUZ NATURAL</span>
+          </div>
+          <div class="video-frame">
+            <video class="proj-video"
+                   playsinline
+                   controls
+                   preload="metadata"
+                   poster="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-living-room-with-fireplace-and-modern-decor-42919-large.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video HTML5.
+            </video>
+            <div class="video-overlay" role="button" tabindex="0" aria-label="Reproducir video 02">
+              <div class="play-circle">▶</div>
+              <span>REPRODUCIR ATMÓSFERA INTERIOR</span>
+            </div>
+          </div>
+          <div class="video-meta">
+            <span>02 / RECORRIDO UNIDAD RESIDENCIAL TIPO</span>
+            <span>HD 1080P</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       PIE DE PÁGINA
+       ===================================================================== -->
+  <footer class="site-footer">
+    <span>VIVIENDA SOCIAL / 2026</span>
+    <span>PROYECTO ACADÉMICO · LIMA, PERÚ</span>
+    <a href="#top" id="back-to-top">VOLVER ARRIBA<svg class="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6"/></svg></a>
+  </footer>
+
+  <!-- =====================================================================
+       LIGHTBOX CON DESENFOQUE (BACKDROP-FILTER: BLUR(8PX))
+       ===================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen ampliada">
+    <button id="lightbox-close" type="button" aria-label="Cerrar">×</button>
+    <img id="lightbox-img" src="" alt="Vista ampliada">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // 1. INTERSECTION OBSERVER PARA .reveal Y .gallery-item (BIDIRECCIONAL)
+    // =====================================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        } else {
+          entry.target.classList.remove('is-visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+    function observeActiveView(viewEl) {
+      revealObserver.disconnect();
+      if (!viewEl) return;
+      const items = viewEl.querySelectorAll('.reveal, .gallery-item');
+      items.forEach(el => {
+        el.classList.remove('is-visible');
+        revealObserver.observe(el);
+      });
+
+      // Reiniciar animaciones de entrada del hero o page-hero al volver a la vista
+      const animatedEls = viewEl.querySelectorAll(
+        '.hero-image, .hero-meta, .hero-title p, .hero-title h1, .scroll-cue, .page-hero .eyebrow, .page-hero h1, .page-hero p'
+      );
+      animatedEls.forEach(el => {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      });
+    }
+
+    // Observar vista inicial al cargar
+    observeActiveView(document.getElementById('view-inicio'));
+
+    // =====================================================================
+    // 2. MENÚ A PANTALLA COMPLETA Y TRANSICIÓN TIPO CORTINA
+    // =====================================================================
+    const menu = document.getElementById('fullscreen-menu');
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const curtain = document.getElementById('page-transition');
+    const views = document.querySelectorAll('.view');
+    const menuLinks = document.querySelectorAll('.menu-links a');
+    let isTransitioning = false;
+    let currentView = 'inicio';
+
+    function openMenu() {
+      menu.classList.add('is-open');
+      menu.setAttribute('aria-hidden', 'false');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      menu.classList.remove('is-open');
+      menu.setAttribute('aria-hidden', 'true');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    function pauseAllVideos() {
+      document.querySelectorAll('.proj-video').forEach(v => {
+        if (!v.paused) v.pause();
+      });
+    }
+
+    function navigateWithCurtain(target) {
+      if (isTransitioning) return;
+      if (target === currentView) {
+        closeMenu();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      isTransitioning = true;
+      closeMenu();
+      pauseAllVideos();
+
+      // Fase 1: Cortina sube cubriendo la pantalla (.is-leaving)
+      curtain.classList.remove('is-entering');
+      void curtain.offsetWidth;
+      curtain.classList.add('is-leaving');
+
+      setTimeout(() => {
+        // Cambiar vista activa y subir scroll a 0
+        views.forEach(v => v.classList.toggle('is-active', v.id === 'view-' + target));
+        menuLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === target));
+        currentView = target;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        marcarScroll();
+
+        // Reiniciar animaciones de scroll y entrada en la nueva vista
+        observeActiveView(document.getElementById('view-' + target));
+
+        // Fase 2: Cortina se retira hacia arriba (.is-entering)
+        curtain.classList.remove('is-leaving');
+        curtain.classList.add('is-entering');
+
+        setTimeout(() => {
+          curtain.classList.remove('is-entering');
+          isTransitioning = false;
+        }, 680);
+      }, 540);
+    }
+
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateWithCurtain(el.dataset.nav);
+      });
+    });
+
+    // =====================================================================
+    // 3. REPRODUCTORES DE VIDEO INTERACTIVOS
+    // =====================================================================
+    document.querySelectorAll('.video-frame').forEach(frame => {
+      const video = frame.querySelector('video');
+      const overlay = frame.querySelector('.video-overlay');
+      if (!video || !overlay) return;
+
+      const playVideo = () => {
+        overlay.classList.add('is-hidden');
+        video.play().catch(() => {});
+      };
+
+      overlay.addEventListener('click', playVideo);
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          playVideo();
+        }
+      });
+
+      video.addEventListener('play', () => overlay.classList.add('is-hidden'));
+    });
+
+    // =====================================================================
+    // 4. LIGHTBOX CON DESENFOQUE Y PIE DE FOTO
+    // =====================================================================
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(src, alt, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || 'Vista ampliada';
+      lightboxCaption.textContent = caption || alt || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      const img = item.querySelector('img');
+      const cap = item.querySelector('figcaption');
+      if (!img) return;
+      img.addEventListener('click', () => {
+        const captionText = cap ? cap.innerText.replace(/\s+/g, ' · ') : img.alt;
+        openLightbox(img.src, img.alt, captionText);
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (lightbox.classList.contains('open')) closeLightbox();
+        if (menu.classList.contains('is-open')) closeMenu();
+      }
+    });
+
+    // =====================================================================
+    // 5. DIFUMINADO DEL HEADER AL BAJAR Y VOLVER ARRIBA
+    // =====================================================================
+    const marcarScroll = () => document.body.classList.toggle('is-scrolled', window.scrollY > 40);
+    marcarScroll();
+    window.addEventListener('scroll', marcarScroll, { passive: true });
+
+    document.getElementById('back-to-top').addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
